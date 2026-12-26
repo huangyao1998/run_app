@@ -31,7 +31,7 @@ feature_name_map={"BMI":"体重指数","age":"年龄","albumin":"白蛋白（g/d
                   "seg":"中性粒细胞比例（%）","wbc":"白细胞计数（/nL）","spo2":"氧饱（%）","vent":"是否使用呼吸机","antype":"麻醉方式",
                   "iabp":"是否使用主动脉球囊","rr":"呼吸（/min）","height":"身高（cm）","weight":"体重（kg）"}
 base_dir=Path(__file__).resolve().parent
-model_dir=base_dir/"model"
+model_dir=base_dir
 rules_path=model_dir/"label_rules.pkl"
 all_model_names=["cycle","digest","have_R","no_R","pain","safety","ph","mbp"]
 @st.cache_resource
