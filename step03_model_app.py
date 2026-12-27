@@ -301,7 +301,7 @@ if submit_button:
                     """)
                     st.caption("注：仅展示了预测概率最高的结果的SHAP瀑布图")
                 with col_shap:
-                    st.markdown(f"### SHAP瀑布图（展示结果：{target_class_name})")
+                    st.markdown(f"### SHAP瀑布图（展示结果：{pred_text})")
                     translated_features=[feature_name_map.get(f,f) for f in model_features]
                     explanation=shap.Explanation(values=sv,base_values=base_val,feature_names=translated_features)
                     fig = plt.figure(figsize=(10, 6))
