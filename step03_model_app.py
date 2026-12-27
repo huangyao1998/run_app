@@ -8,8 +8,18 @@ import shap
 import matplotlib.pyplot as plt
 import joblib
 from pathlib import Path
-plt.rcParams["font.sans-serif"]=["Microsoft YaHei"]
-plt.rcParams["axes.unicode_minus"]=False
+import os, urllib.request
+from matplotlib import font_manager
+
+font_path = os.path.join(os.path.dirname(__file__), "NotoSansCJKsc-Regular.otf")
+if not os.path.exists(font_path):
+    urllib.request.urlretrieve(
+        "https://github.com/notofonts/noto-cjk/raw/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+        font_path
+    )
+font_manager.fontManager.addfont(font_path)
+plt.rcParams["font.sans-serif"] = [font_manager.FontProperties(fname=font_path).get_name()]
+plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["axes.formatter.use_mathtext"]=True
 st.set_page_config(page_title="术中术后预测模型", layout="wide")
 st.title("术中术后多任务预测模型")
