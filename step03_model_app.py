@@ -195,7 +195,7 @@ if submit_button:
             user_inputs["nibp_mbp"] = 0.0
         h=user_inputs.get("height", 0.0)
         w=user_inputs.get("weight", 0.0)
-        if h>=0and w>=0:
+        if h>=0 and w>=0:
             h_m=h/100.0
             user_inputs["BMI"]=round(w/(h_m**2),2)
         else:
