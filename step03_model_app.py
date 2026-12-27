@@ -30,8 +30,8 @@ feature_name_map={"BMI":"体重指数","age":"年龄","albumin":"白蛋白（g/d
                   "nibp_dbp":"舒张压（mmHg）","sex":"性别","potassium":"血钾（mmol/L）","total_bilirubin":"总胆红素（mg/dL）",
                   "seg":"中性粒细胞比例（%）","wbc":"白细胞计数（/nL）","spo2":"氧饱（%）","vent":"是否使用呼吸机","antype":"麻醉方式",
                   "iabp":"是否使用主动脉球囊","rr":"呼吸（/min）","height":"身高（cm）","weight":"体重（kg）"}
-base_dir=Path(__file__).resolve().parent
-model_dir=base_dir
+base_dir=Path(__file__).resolve().parents[2]
+model_dir=base_dir/"model"
 rules_path=model_dir/"label_rules.pkl"
 all_model_names=["cycle","digest","have_R","no_R","pain","safety","ph","mbp"]
 @st.cache_resource
@@ -264,39 +264,39 @@ if submit_button:
                         base_val=explainer.expected_value[class_idx]
                     else:
                         base_val=explainer.expected_value
-            col_res,col_explain,col_shap=st.columns([1,1,2])
-            with col_res:
-                if not is_multiclass:
-                    st.write(f"**预测结论**")
-                    st.subheader(pred_text)
-                    st.markdown("**预测状态**")
-                    st.subheader(pred_text)
-                    st.write(f"**概率：{risk_prob:.2%}**")
-                    st.caption(f"*(当前阈值：{threshold:.2%})*")
-                else:
-                    st.write("**预测结论**")
-                    st.subheader(pred_text)
-                    st.write("**各类别概率**")
-                    for cls,p in zip(model.classes_,proba):
-                        cls_name=current_dict.get(cls,f"类别{cls}")
-                        st.progress(float(p),text=f"{cls_name}:{p:.2%}")
-            with col_explain:
-                st.info("**如何解读SHAP瀑布图**")
-                st.markdown("""
+                col_res,col_explain,col_shap=st.columns([1,1,2])
+                with col_res:
+                    if not is_multiclass:
+                        st.write(f"**预测结论**")
+                        st.subheader(pred_text)
+                        st.markdown("**预测状态**")
+                        st.subheader(pred_text)
+                        st.write(f"**概率：{risk_prob:.2%}**")
+                        st.caption(f"*(当前阈值：{threshold:.2%})*")
+                    else:
+                        st.write("**预测结论**")
+                        st.subheader(pred_text)
+                        st.write("**各类别概率**")
+                        for cls,p in zip(model.classes_,proba):
+                            cls_name=current_dict.get(cls,f"类别{cls}")
+                            st.progress(float(p),text=f"{cls_name}:{p:.2%}")
+                with col_explain:
+                    st.info("**如何解读SHAP瀑布图**")
+                    st.markdown("""
                     shap瀑布图展示了**各个指标**如何影响预测结果并走向最终结论。
                     * **基准值E[f(x)]**：底部的E[f(x)]的值为模型在所有样本上的平均预测值，非直接概率，但所有特征在该基础上进行加减。
                     * **红色条块（正值）**：表示该特征增加了最终结论的发生概率，向右延伸越多，表示增加最终结论的概率越大。
                     * **蓝色条块（负值）**：表示该特征降低了最终结论的可能性，向左延伸越多，表示降低最终结论的概率越大。
                     * **shap瀑布图阅读顺序**:顺着最下方的E[f(x)]往上看，红蓝条块相互抵消，最终落在最顶端的预测值处f（x）。
                     """)
-                st.caption("注：仅展示了预测概率最高的结果的SHAP瀑布图")
-            with col_shap:
-                st.markdown(f"### SHAP瀑布图（展示结果：{target_class_name})")
-                translated_features=[feature_name_map.get(f,f) for f in model_features]
-                explanation=shap.Explanation(values=sv,base_values=base_val,feature_names=translated_features)
-                fig = plt.figure(figsize=(10, 6))
-                shap.plots.waterfall(explanation, max_display=20, show=False)
-                st.pyplot(fig,use_container_width=True)
-                plt.close(fig)
+                    st.caption("注：仅展示了预测概率最高的结果的SHAP瀑布图")
+                with col_shap:
+                    st.markdown(f"### SHAP瀑布图（展示结果：{target_class_name})")
+                    translated_features=[feature_name_map.get(f,f) for f in model_features]
+                    explanation=shap.Explanation(values=sv,base_values=base_val,feature_names=translated_features)
+                    fig = plt.figure(figsize=(10, 6))
+                    shap.plots.waterfall(explanation, max_display=20, show=False)
+                    st.pyplot(fig,use_container_width=True)
+                    plt.close(fig)
 
 
