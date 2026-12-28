@@ -150,7 +150,7 @@ with st.form("patient_input_form"):
                 user_inputs[feature]=user_sex
             elif feature in categorical_options:
                 options=categorical_options[feature]
-                asa_display_map={"0.0":"ASAI级","1.0":"ASAII级","2.0":"ASAIII级","3.0":"ASAIV级","4.0":"ASAV级"}
+                asa_display_map={"0.0":"ASAI级","1.0":"ASAII级","2.0":"ASAIII级","3.0":"ASAIV级","4.0":"ASAV级"，"5.0":"缺失"}
                 ecmo_display_map={"0.0":"未使用","1.0":"使用"}
                 emop_display_map={"0.0":"平诊","1.0":"急诊"}
                 vent_display_map={"0.0":"未使用","1.0":"使用"}
